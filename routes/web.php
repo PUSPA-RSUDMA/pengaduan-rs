@@ -15,9 +15,7 @@ use App\Http\Controllers\KategoriPermintaanController;
 use App\Http\Controllers\DashboardPermintaanController;
 use App\Http\Controllers\LasehatController;
 use App\Http\Controllers\LogbookController;
-use App\Http\Controllers\WhatsappController;
 use App\Http\Controllers\MainDashboardController;
-use App\Http\Controllers\WhatsappInboxController;
 use App\Http\Controllers\BpjsController;
 use App\Http\Controllers\PermohonanInformasiController;
 use App\Http\Controllers\PermohonanUhcController;
@@ -133,19 +131,6 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/logbook', [LogbookController::class, 'store'])->name('logbook.store');
         Route::put('/logbook/{id}', [LogbookController::class, 'update'])->name('logbook.update');
         Route::delete('/logbook/{id}', [LogbookController::class, 'destroy'])->name('logbook.destroy');
-    });
-
-    // --- WHATSAPP GATEWAY & LIVE CHAT ---
-    Route::middleware(['permission:whatsapp'])->group(function () {
-        Route::get('/whatsapp', [WhatsappController::class, 'index'])->name('whatsapp.index');
-        Route::get('/whatsapp/status', [WhatsappController::class, 'checkStatus'])->name('whatsapp.status');
-        Route::post('/whatsapp/test', [WhatsappController::class, 'testSend'])->name('whatsapp.test');
-        Route::get('/whatsapp/api/chats', [WhatsappController::class, 'getChats'])->name('whatsapp.api.chats');
-        Route::get('/whatsapp/api/messages', [WhatsappController::class, 'getMessages'])->name('whatsapp.api.messages');
-        Route::delete('/whatsapp/api/chats', [WhatsappController::class, 'deleteChat'])->name('whatsapp.api.chats.delete');
-        Route::post('/whatsapp/api/sync', [WhatsappController::class, 'syncChats'])
-            ->middleware(['permission:whatsapp,view'])
-            ->name('whatsapp.api.sync');
     });
 
     // --- BPJS KEPESERTAAN ---

@@ -132,12 +132,6 @@ class User extends Authenticatable
                     'route' => 'logbook.index',
                     'actions' => ['view', 'create', 'edit', 'delete'],
                 ],
-                'whatsapp' => [
-                    'label' => 'Koneksi WhatsApp & Live Chat',
-                    'icon'  => 'bi-whatsapp',
-                    'route' => 'whatsapp.index',
-                    'actions' => ['view', 'create', 'edit', 'delete'],
-                ],
                 'bpjs' => [
                     'label' => 'Cari Kepesertaan BPJS',
                     'icon'  => 'bi-credit-card-2-front',

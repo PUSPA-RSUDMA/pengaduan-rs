@@ -286,31 +286,18 @@
                 @endif
 
                 {{-- KELOMPOK MENU: AGENDA & INTEGRASI --}}
-                @if($currUser && $currUser->hasAnyMenuPermission(['logbook', 'whatsapp', 'bpjs']))
+                @if($currUser && $currUser->hasAnyMenuPermission(['logbook', 'bpjs']))
                     <div class="sidebar-label menu-group-label mt-2">Agenda & Integrasi</div>
 
-                    @if($currUser->hasAnyMenuPermission(['logbook', 'whatsapp']))
-                        <a href="#submenuLogbook" data-bs-toggle="collapse" 
-                           class="list-group-item sidebar-nav-toggle d-flex align-items-center {{ request()->routeIs('logbook.*', 'whatsapp.*') ? '' : 'collapsed' }}">
-                            <i class="bi bi-calendar-event me-3"></i> <span>Logbook & WA</span>
-                            @if($notifCount > 0)
-                                <span class="badge bg-danger rounded-pill ms-2" style="font-size: 0.65rem;">{{ $notifCount }}</span>
-                            @endif
-                            <i class="bi bi-chevron-down menu-arrow"></i>
-                        </a>
-                        <div class="collapse {{ request()->routeIs('logbook.*', 'whatsapp.*') ? 'show' : '' }}" id="submenuLogbook">
-                            <div class="sub-menu-wrapper">
-                                @if($currUser->hasPermission('logbook', 'view'))
-                                    <a href="{{ route('logbook.index') }}" class="list-group-item sub-menu-item sidebar-nav-item d-flex justify-content-between align-items-center {{ request()->routeIs('logbook.*') ? 'active' : '' }}">
-                                        <span>Kalender Logbook</span>
-                                        @if($notifCount > 0) <span class="badge bg-danger rounded-pill">{{ $notifCount }}</span> @endif
-                                    </a>
-                                @endif
-                                @if($currUser->hasPermission('whatsapp', 'view'))
-                                    <a href="{{ route('whatsapp.index') }}" class="list-group-item sub-menu-item sidebar-nav-item {{ request()->routeIs('whatsapp.*') ? 'active' : '' }}">Koneksi WhatsApp</a>
-                                @endif
+                    @if($currUser->hasPermission('logbook', 'view'))
+                        <a href="{{ route('logbook.index') }}" class="list-group-item sidebar-nav-item d-flex justify-content-between align-items-center {{ request()->routeIs('logbook.*') ? 'active' : '' }}">
+                            <div>
+                                <i class="bi bi-calendar-event me-3"></i> <span>Kalender Logbook</span>
                             </div>
-                        </div>
+                            @if($notifCount > 0)
+                                <span class="badge bg-danger rounded-pill" style="font-size: 0.65rem;">{{ $notifCount }}</span>
+                            @endif
+                        </a>
                     @endif
 
                     @if($currUser->hasPermission('bpjs', 'view'))
