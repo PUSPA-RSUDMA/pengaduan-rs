@@ -277,11 +277,16 @@ async function resolveSendTarget(number, rawChatId) {
     return digits + '@c.us';
 }
 
-// 5. Kirim Pesan
-app.post('/api/send', async (req, res) => {
-    const { number, chatId: rawChatId, message } = req.body;
+// 5. Kirim Pesan (mendukung Pengaduan RS: /api/send + number, dan MedTechLog: /send-message + phone)
+const handleSend = async (req, res) => {
+    const number = req.body.number || req.body.phone;
+    const rawChatId = req.body.chatId;
+    const message = req.body.message;
     if (waStatus !== 'CONNECTED') {
         return res.status(400).json({ error: 'WhatsApp belum terhubung (Silakan scan QR Code terlebih dahulu).' });
+    }
+    if (!number && !rawChatId) {
+        return res.status(400).json({ error: 'Nomor tujuan tidak boleh kosong.' });
     }
     if (!message) {
         return res.status(400).json({ error: 'Pesan tidak boleh kosong.' });
@@ -305,7 +310,11 @@ app.post('/api/send', async (req, res) => {
         console.error('Error Send Message:', error);
         res.status(500).json({ error: error.message });
     }
-});
+};
+
+app.post('/api/send', handleSend);
+app.post('/api/send-message', handleSend);
+app.post('/send-message', handleSend);
 
 // 6. Hapus Chat (Mendukung req.query.chatId maupun req.body.chatId + blacklist deletedChatIds)
 app.delete('/api/chats', async (req, res) => {
